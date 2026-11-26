@@ -1,0 +1,24 @@
+{
+  "id": "INC-2026-4C46",
+  "title": "Cryptographic Integrity Mismatch / File Tampering Detected",
+  "severity": "CRITICAL",
+  "risk_score": 85,
+  "created_at": 1795682072.6618896,
+  "updated_at": 1795682100.2628076,
+  "user": "manpr",
+  "source": "C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\simulation_data\\confidential\\employee_salary_audit.xlsx",
+  "destination": "C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\simulation_data\\destination\\employee_salary_audit.xlsx",
+  "affected_files_count": 1,
+  "processes": [
+    "UNKNOWN"
+  ],
+  "detection_reasons": [
+    "CONFIDENTIAL classification file (+15)",
+    "CRYPTOGRAPHIC INTEGRITY MISMATCH - Pre/Post transfer SHA-256 mismatch / Tampering (+35)",
+    "Security policy violation boost (+35)",
+    "Policy 'Data Tampering / Integrity Mismatch' triggered: Pre-transfer SHA-256 hash does not match post-transfer SHA-256 hash indicating tampering or corruption."
+  ],
+  "status": "NEW",
+  "evidence_path": "C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\evidence_vault\\INC-2026-4C46",
+  "notes": ""
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "timestamp": 1795682646.0098448,
+    "action": "EVIDENCE_COLLECTED",
+    "actor": "SentinelDLP Automated Forensic Engine",
+    "details": "Acquired forensic metadata and cryptographic digests for 16 files in incident INC-2026-357E"
+  }
+]

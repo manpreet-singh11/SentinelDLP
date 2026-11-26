@@ -1,0 +1,2 @@
+Filename,Extension,Size (Bytes),Sensitivity,Source Path,Destination Path,SHA-256 Digest,Integrity Status
+q3_financial_results.csv,.csv,109,CONFIDENTIAL,C:\Users\manpr\Onedrive\Desktop\SentinelDLP\simulation_data\confidential\q3_financial_results.csv,C:\Users\manpr\Onedrive\Desktop\SentinelDLP\simulation_data\simulated_usb\q3_financial_results.csv,34a41573fb43ed966131f4c201d7c4e5638edb671230abb023396a864e0b898e,MATCH

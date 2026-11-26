@@ -1,0 +1,8 @@
+# Forensic File Hashes for Incident: INC-2026-4C46
+# Timestamp: 2026-11-26 14:05:00
+
+File: employee_salary_audit.xlsx
+  Pre-Transfer SHA-256:  2d9a2c6121ad2dfb86dcf09ada82242971466e843cdd2adcfc576a8696450b35
+  Post-Transfer SHA-256: da6a2e4bdcffa5531ad3cb851b4fcac6f3d0ec4a2688b3cb161f5c07df6e033a
+  Integrity Verdict:     MISMATCH
+

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "EVT-1795682100-4E6CDF",
+    "timestamp": 1795682072.6618896,
+    "event_type": "COPIED",
+    "source_path": "C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\simulation_data\\confidential\\employee_salary_audit.xlsx",
+    "destination_path": "C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\simulation_data\\destination\\employee_salary_audit.xlsx",
+    "filename": "employee_salary_audit.xlsx",
+    "extension": ".xlsx",
+    "size_bytes": 183,
+    "user": "manpr",
+    "process_name": "UNKNOWN",
+    "pid": null,
+    "process_path": "",
+    "hash_before": "2d9a2c6121ad2dfb86dcf09ada82242971466e843cdd2adcfc576a8696450b35",
+    "hash_after": "da6a2e4bdcffa5531ad3cb851b4fcac6f3d0ec4a2688b3cb161f5c07df6e033a",
+    "hash_algorithm": "sha256",
+    "integrity_status": "MISMATCH",
+    "destination_type": "CLOUD_FOLDER",
+    "sensitivity": "CONFIDENTIAL",
+    "authorization": "UNAUTHORIZED",
+    "risk_score": 85,
+    "severity": "CRITICAL",
+    "detection_reasons": [
+      "CONFIDENTIAL classification file (+15)",
+      "CRYPTOGRAPHIC INTEGRITY MISMATCH - Pre/Post transfer SHA-256 mismatch / Tampering (+35)",
+      "Security policy violation boost (+35)",
+      "Policy 'Data Tampering / Integrity Mismatch' triggered: Pre-transfer SHA-256 hash does not match post-transfer SHA-256 hash indicating tampering or corruption."
+    ],
+    "confidence": "MEDIUM",
+    "incident_id": "INC-2026-4C46",
+    "content_patterns": {},
+    "is_mass_transfer": false,
+    "is_after_hours": false,
+    "ml_anomaly_score": 0.43276125953687794,
+    "raw_metadata": {
+      "masked_samples": [],
+      "classification_reason": "Filename matched sensitive pattern 'salary' -> CONFIDENTIAL",
+      "destination_description": "Cloud storage synchronization folder: C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\simulation_data\\destination\\employee_salary_audit.xlsx",
+      "process_confidence": "LOW",
+      "policy_violations": [
+        {
+          "policy_id": "POL-005",
+          "policy_name": "Data Tampering / Integrity Mismatch",
+          "action": "ALERT",
+          "severity_override": "CRITICAL",
+          "risk_boost": 35,
+          "description": "Pre-transfer SHA-256 hash does not match post-transfer SHA-256 hash indicating tampering or corruption."
+        }
+      ]
+    },
+    "formatted_time": "2026-11-26 14:04:32"
+  }
+]

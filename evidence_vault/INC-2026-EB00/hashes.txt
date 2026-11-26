@@ -1,0 +1,8 @@
+# Forensic File Hashes for Incident: INC-2026-EB00
+# Timestamp: 2026-11-26 13:56:27
+
+File: q3_financial_results.csv
+  Pre-Transfer SHA-256:  34a41573fb43ed966131f4c201d7c4e5638edb671230abb023396a864e0b898e
+  Post-Transfer SHA-256: 34a41573fb43ed966131f4c201d7c4e5638edb671230abb023396a864e0b898e
+  Integrity Verdict:     MATCH
+

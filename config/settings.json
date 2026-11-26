@@ -1,0 +1,176 @@
+{
+  "system": {
+    "app_name": "SentinelDLP",
+    "version": "1.0.0",
+    "environment": "production",
+    "data_dir": "./data",
+    "db_path": "./data/sentineldlp.db",
+    "evidence_vault": "./evidence_vault",
+    "reports_dir": "./reports_archive"
+  },
+  "monitoring": {
+    "enabled": true,
+    "recursive": true,
+    "correlation_window_seconds": 5.0,
+    "watch_paths": [
+      "./simulation_data/watched_folder"
+    ],
+    "approved_destinations": [
+      "./simulation_data/destination",
+      "./simulation_data/backup"
+    ],
+    "restricted_destinations": [
+      "./simulation_data/simulated_usb"
+    ],
+    "excluded_extensions": [
+      ".tmp",
+      ".swp",
+      ".lock",
+      "~"
+    ],
+    "excluded_paths": [
+      "/tmp",
+      "/proc",
+      "/sys",
+      "/dev"
+    ]
+  },
+  "usb": {
+    "enabled": true,
+    "poll_interval_seconds": 2.0,
+    "simulation_mount_path": "./simulation_data/simulated_usb"
+  },
+  "integrity": {
+    "primary_algorithm": "sha256",
+    "legacy_algorithm": "md5",
+    "chunk_size_bytes": 65536,
+    "max_file_size_hash_mb": 500
+  },
+  "classification": {
+    "directory_mappings": {
+      "public": "PUBLIC",
+      "internal": "INTERNAL",
+      "confidential": "CONFIDENTIAL",
+      "finance": "CONFIDENTIAL",
+      "restricted": "RESTRICTED",
+      "hr": "RESTRICTED",
+      "critical": "CRITICAL",
+      "credentials": "CRITICAL",
+      "keys": "CRITICAL"
+    },
+    "filename_patterns": {
+      "password": "CRITICAL",
+      "credential": "CRITICAL",
+      "secret": "CRITICAL",
+      "id_rsa": "CRITICAL",
+      "private_key": "CRITICAL",
+      "token": "CRITICAL",
+      "salary": "CONFIDENTIAL",
+      "financial": "CONFIDENTIAL",
+      "audit": "RESTRICTED",
+      "customer_data": "RESTRICTED"
+    },
+    "extension_mappings": {
+      ".pem": "CRITICAL",
+      ".key": "CRITICAL",
+      ".kdbx": "CRITICAL",
+      ".pfx": "CRITICAL",
+      ".sql": "CONFIDENTIAL",
+      ".db": "CONFIDENTIAL"
+    }
+  },
+  "content_inspection": {
+    "enabled": true,
+    "max_scan_size_kb": 2048,
+    "scannable_extensions": [
+      ".txt",
+      ".csv",
+      ".json",
+      ".log",
+      ".xml",
+      ".md",
+      ".yaml",
+      ".yml",
+      ".env",
+      ".cfg",
+      ".ini",
+      ".conf"
+    ],
+    "patterns": {
+      "email": true,
+      "phone": true,
+      "credit_card": true,
+      "api_key": true,
+      "private_key": true,
+      "password_field": true,
+      "employee_id": true
+    }
+  },
+  "behavioral": {
+    "mass_transfer_threshold": 15,
+    "mass_transfer_window_seconds": 60,
+    "large_transfer_mb": 100,
+    "after_hours_start": "22:00",
+    "after_hours_end": "06:00",
+    "working_days": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "risk_scoring": {
+    "weights": {
+      "sensitive_file_confidential": 15,
+      "sensitive_file_restricted": 25,
+      "sensitive_file_critical": 35,
+      "usb_destination": 25,
+      "unknown_destination": 20,
+      "network_share_destination": 15,
+      "mass_transfer": 20,
+      "unusual_user_behavior": 15,
+      "after_hours_activity": 15,
+      "integrity_mismatch": 35,
+      "suspicious_process": 20,
+      "ml_anomaly": 20,
+      "content_secrets_found": 25
+    },
+    "thresholds": {
+      "low_max": 24,
+      "medium_max": 49,
+      "high_max": 74,
+      "critical_min": 75
+    }
+  },
+  "alerts": {
+    "email_enabled": true,
+    "minimum_severity": "HIGH",
+    "cooldown_seconds": 30,
+    "aggregation_window_seconds": 15,
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "smtp_use_tls": true,
+    "smtp_user": "manpreetsingh11711@gmail.com",
+    "smtp_pass": "nxovwwbhqbfbyfjb",
+    "smtp_user_env": "SENTINELDLP_SMTP_USER",
+    "smtp_pass_env": "SENTINELDLP_SMTP_PASSWORD",
+    "alert_from": "manpreetsingh11711@gmail.com",
+    "alert_to": [
+      "manpreetsingh11711@gmail.com"
+    ],
+    "email_on_threat_100_only": true,
+    "threat_100_bypass_cooldown": true
+  },
+  "ml": {
+    "enabled": true,
+    "model_path": "./models/isolation_forest.joblib",
+    "scaler_path": "./models/scaler.joblib",
+    "contamination": 0.05,
+    "min_samples_to_train": 50
+  },
+  "simulation": {
+    "enabled": false,
+    "base_dir": "./simulation_data"
+  }
+}

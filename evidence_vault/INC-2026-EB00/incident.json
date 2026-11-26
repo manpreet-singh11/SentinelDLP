@@ -1,0 +1,24 @@
+{
+  "id": "INC-2026-EB00",
+  "title": "Confidential Financial Transfer to Removable Storage",
+  "severity": "HIGH",
+  "risk_score": 70,
+  "created_at": 1795681557.6100578,
+  "updated_at": 1795681587.3673909,
+  "user": "manpr",
+  "source": "C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\simulation_data\\confidential\\q3_financial_results.csv",
+  "destination": "C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\simulation_data\\simulated_usb\\q3_financial_results.csv",
+  "affected_files_count": 1,
+  "processes": [
+    "UNKNOWN"
+  ],
+  "detection_reasons": [
+    "CONFIDENTIAL classification file (+15)",
+    "Target destination is Removable Storage / USB (+25)",
+    "Security policy violation boost (+30)",
+    "Policy 'Block/Alert Sensitive Data to Removable Media' triggered: Trigger critical alert when CONFIDENTIAL, RESTRICTED, or CRITICAL data is transferred to USB/removable storage."
+  ],
+  "status": "NEW",
+  "evidence_path": "C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\evidence_vault\\INC-2026-EB00",
+  "notes": ""
+}

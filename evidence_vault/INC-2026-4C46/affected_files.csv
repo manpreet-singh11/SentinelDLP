@@ -1,0 +1,2 @@
+Filename,Extension,Size (Bytes),Sensitivity,Source Path,Destination Path,SHA-256 Digest,Integrity Status
+employee_salary_audit.xlsx,.xlsx,183,CONFIDENTIAL,C:\Users\manpr\Onedrive\Desktop\SentinelDLP\simulation_data\confidential\employee_salary_audit.xlsx,C:\Users\manpr\Onedrive\Desktop\SentinelDLP\simulation_data\destination\employee_salary_audit.xlsx,da6a2e4bdcffa5531ad3cb851b4fcac6f3d0ec4a2688b3cb161f5c07df6e033a,MISMATCH

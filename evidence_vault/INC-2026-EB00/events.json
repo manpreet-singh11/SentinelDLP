@@ -1,0 +1,54 @@
+[
+  {
+    "id": "EVT-1795681587-47539E",
+    "timestamp": 1795681557.6100578,
+    "event_type": "COPIED",
+    "source_path": "C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\simulation_data\\confidential\\q3_financial_results.csv",
+    "destination_path": "C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\simulation_data\\simulated_usb\\q3_financial_results.csv",
+    "filename": "q3_financial_results.csv",
+    "extension": ".csv",
+    "size_bytes": 109,
+    "user": "manpr",
+    "process_name": "UNKNOWN",
+    "pid": null,
+    "process_path": "",
+    "hash_before": "34a41573fb43ed966131f4c201d7c4e5638edb671230abb023396a864e0b898e",
+    "hash_after": "34a41573fb43ed966131f4c201d7c4e5638edb671230abb023396a864e0b898e",
+    "hash_algorithm": "sha256",
+    "integrity_status": "MATCH",
+    "destination_type": "USB",
+    "sensitivity": "CONFIDENTIAL",
+    "authorization": "UNAUTHORIZED",
+    "risk_score": 70,
+    "severity": "HIGH",
+    "detection_reasons": [
+      "CONFIDENTIAL classification file (+15)",
+      "Target destination is Removable Storage / USB (+25)",
+      "Security policy violation boost (+30)",
+      "Policy 'Block/Alert Sensitive Data to Removable Media' triggered: Trigger critical alert when CONFIDENTIAL, RESTRICTED, or CRITICAL data is transferred to USB/removable storage."
+    ],
+    "confidence": "MEDIUM",
+    "incident_id": "INC-2026-EB00",
+    "content_patterns": {},
+    "is_mass_transfer": false,
+    "is_after_hours": false,
+    "ml_anomaly_score": 0.4378525664085675,
+    "raw_metadata": {
+      "masked_samples": [],
+      "classification_reason": "Filename matched sensitive pattern 'financial' -> CONFIDENTIAL",
+      "destination_description": "Removable/USB storage destination: C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\simulation_data\\simulated_usb\\q3_financial_results.csv",
+      "process_confidence": "LOW",
+      "policy_violations": [
+        {
+          "policy_id": "POL-001",
+          "policy_name": "Block/Alert Sensitive Data to Removable Media",
+          "action": "ALERT",
+          "severity_override": "CRITICAL",
+          "risk_boost": 30,
+          "description": "Trigger critical alert when CONFIDENTIAL, RESTRICTED, or CRITICAL data is transferred to USB/removable storage."
+        }
+      ]
+    },
+    "formatted_time": "2026-11-26 13:55:57"
+  }
+]

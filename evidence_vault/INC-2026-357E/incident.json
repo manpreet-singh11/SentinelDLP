@@ -1,0 +1,28 @@
+{
+  "id": "INC-2026-357E",
+  "title": "CRITICAL: Multi-Vector Credential & Key Exfiltration to Removable Media",
+  "severity": "CRITICAL",
+  "risk_score": 100,
+  "created_at": 1795682101.1057959,
+  "updated_at": 1795682645.9731078,
+  "user": "manpr",
+  "source": "C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\simulation_data\\critical\\db_master_credentials.txt",
+  "destination": "C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\simulation_data\\simulated_usb\\exfil_key_15_db_master_credentials.txt",
+  "affected_files_count": 16,
+  "processes": [
+    "UNKNOWN"
+  ],
+  "detection_reasons": [
+    "CRITICAL classification file (+35)",
+    "Target destination is Removable Storage / USB (+25)",
+    "Mass transfer velocity threshold breached (+20)",
+    "Sensitive content discovered inside file: api_key (1) (+25)",
+    "Security policy violation boost (+85)",
+    "Policy 'Block/Alert Sensitive Data to Removable Media' triggered: Trigger critical alert when CONFIDENTIAL, RESTRICTED, or CRITICAL data is transferred to USB/removable storage.",
+    "Policy 'Mass File Transfer Anomaly' triggered: Flag abnormal bulk transfers exceeding the rate threshold within the time window.",
+    "Policy 'Private Key & Credential Exfiltration Pattern' triggered: Flag files containing sensitive credentials, private keys, or API tokens moved outside local directories."
+  ],
+  "status": "NEW",
+  "evidence_path": "C:\\Users\\manpr\\Onedrive\\Desktop\\SentinelDLP\\evidence_vault\\INC-2026-357E",
+  "notes": ""
+}

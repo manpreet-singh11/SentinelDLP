@@ -1,0 +1,92 @@
+{
+  "policies": [
+    {
+      "id": "POL-001",
+      "name": "Block/Alert Sensitive Data to Removable Media",
+      "description": "Trigger critical alert when CONFIDENTIAL, RESTRICTED, or CRITICAL data is transferred to USB/removable storage.",
+      "enabled": true,
+      "condition": {
+        "sensitivities": ["CONFIDENTIAL", "RESTRICTED", "CRITICAL"],
+        "destination_type": "USB"
+      },
+      "action": "ALERT",
+      "severity_override": "CRITICAL",
+      "risk_boost": 30
+    },
+    {
+      "id": "POL-002",
+      "name": "Flag Transfers to Unknown Destination",
+      "description": "Trigger alert when internal or sensitive data is moved to an unapproved or unknown destination.",
+      "enabled": true,
+      "condition": {
+        "sensitivities": ["INTERNAL", "CONFIDENTIAL", "RESTRICTED", "CRITICAL"],
+        "destination_type": "UNKNOWN"
+      },
+      "action": "ALERT",
+      "severity_override": "HIGH",
+      "risk_boost": 20
+    },
+    {
+      "id": "POL-003",
+      "name": "After-Hours Sensitive File Activity",
+      "description": "Flag any confidential or critical file operations during configured after-hours periods.",
+      "enabled": true,
+      "condition": {
+        "sensitivities": ["CONFIDENTIAL", "RESTRICTED", "CRITICAL"],
+        "is_after_hours": true
+      },
+      "action": "ALERT",
+      "severity_override": "HIGH",
+      "risk_boost": 20
+    },
+    {
+      "id": "POL-004",
+      "name": "Mass File Transfer Anomaly",
+      "description": "Flag abnormal bulk transfers exceeding the rate threshold within the time window.",
+      "enabled": true,
+      "condition": {
+        "is_mass_transfer": true
+      },
+      "action": "ALERT",
+      "severity_override": "HIGH",
+      "risk_boost": 25
+    },
+    {
+      "id": "POL-005",
+      "name": "Data Tampering / Integrity Mismatch",
+      "description": "Pre-transfer SHA-256 hash does not match post-transfer SHA-256 hash indicating tampering or corruption.",
+      "enabled": true,
+      "condition": {
+        "integrity_status": "MISMATCH"
+      },
+      "action": "ALERT",
+      "severity_override": "CRITICAL",
+      "risk_boost": 35
+    },
+    {
+      "id": "POL-006",
+      "name": "Unapproved Script/Binary Execution Attribution",
+      "description": "Flag file modifications originating from unapproved shell or unknown script interpreters.",
+      "enabled": true,
+      "condition": {
+        "is_suspicious_process": true
+      },
+      "action": "WARN",
+      "severity_override": "MEDIUM",
+      "risk_boost": 20
+    },
+    {
+      "id": "POL-007",
+      "name": "Private Key & Credential Exfiltration Pattern",
+      "description": "Flag files containing sensitive credentials, private keys, or API tokens moved outside local directories.",
+      "enabled": true,
+      "condition": {
+        "has_sensitive_content": true,
+        "destination_not_local": true
+      },
+      "action": "ALERT",
+      "severity_override": "CRITICAL",
+      "risk_boost": 30
+    }
+  ]
+}

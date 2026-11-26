@@ -1,0 +1,4 @@
+formatted_time,severity,event_type,actor,resource,action_summary,details,incident_id
+2026-11-26 13:55:57,HIGH,COPIED,manpr,q3_financial_results.csv,File COPIED: 'q3_financial_results.csv' -> C:\Users\manpr\Onedrive\Desktop\SentinelDLP\simulation_data\simulated_usb\q3_financial_results.csv,Process: UNKNOWN (PID: None) | Sensitivity: CONFIDENTIAL,INC-2026-EB00
+2026-11-26 13:55:57,INFO,HASH_VERIFY,IntegrityEngine,q3_financial_results.csv,SHA-256 Verification: MATCH,Hash: 34a41573fb43ed96...,INC-2026-EB00
+2026-11-26 13:55:57,HIGH,RISK_EVALUATION,PolicyEngine,q3_financial_results.csv,Risk Score: 70/100 (HIGH),"Reasons: CONFIDENTIAL classification file (+15); Target destination is Removable Storage / USB (+25); Security policy violation boost (+30); Policy 'Block/Alert Sensitive Data to Removable Media' triggered: Trigger critical alert when CONFIDENTIAL, RESTRICTED, or CRITICAL data is transferred to USB/removable storage.",INC-2026-EB00
